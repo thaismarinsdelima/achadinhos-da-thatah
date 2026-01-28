@@ -1,90 +1,27 @@
 import { motion } from "framer-motion";
-import { Sparkles, Heart } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ProductCard from "@/components/ProductCard";
 import MouseGlow from "@/components/MouseGlow";
+import ProductSection from "@/components/ProductSection";
+import CategoryNav from "@/components/CategoryNav";
+import ProductCard from "@/components/ProductCard";
 import { useState } from "react";
+import { 
+  ProductCategory, 
+  sheinProducts, 
+  categoryLabels,
+  getProductsByCategory 
+} from "@/data/products";
 
-const sheinProducts = [
-  {
-    title: "Vestido Midi Floral - Coleção Verão",
-    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
-    originalPrice: "R$ 189,00",
-    discountPrice: "R$ 79,90",
-    discount: "-58%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Blazer Oversized Elegante",
-    image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400",
-    originalPrice: "R$ 249,00",
-    discountPrice: "R$ 119,00",
-    discount: "-52%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Conjunto Cropped + Saia Plissada",
-    image: "https://images.unsplash.com/photo-1583496661160-fb5886a0ebb3?w=400",
-    originalPrice: "R$ 159,00",
-    discountPrice: "R$ 69,90",
-    discount: "-56%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Bolsa Crossbody Corrente Dourada",
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400",
-    originalPrice: "R$ 139,00",
-    discountPrice: "R$ 49,90",
-    discount: "-64%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Brincos Argola Dourada Kit 6 Pares",
-    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400",
-    originalPrice: "R$ 79,00",
-    discountPrice: "R$ 29,90",
-    discount: "-62%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Calça Wide Leg Cintura Alta",
-    image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400",
-    originalPrice: "R$ 179,00",
-    discountPrice: "R$ 89,90",
-    discount: "-50%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Blusa Off-Shoulder Romântica",
-    image: "https://images.unsplash.com/photo-1551803091-e20673f15770?w=400",
-    originalPrice: "R$ 119,00",
-    discountPrice: "R$ 49,90",
-    discount: "-58%",
-    link: "#",
-    store: "shein" as const,
-  },
-  {
-    title: "Sandália Rasteirinha Tiras Finas",
-    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400",
-    originalPrice: "R$ 149,00",
-    discountPrice: "R$ 59,90",
-    discount: "-60%",
-    link: "#",
-    store: "shein" as const,
-  },
-];
-
-const categories = ["Todos", "Vestidos", "Blusas", "Calças", "Acessórios"];
+const categories: ProductCategory[] = ["hot", "moda", "cuidados", "casa", "eletronicos", "pets"];
 
 const Shein = () => {
-  const [activeCategory, setActiveCategory] = useState("Todos");
+  const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">("all");
+
+  const filteredProducts = activeCategory === "all"
+    ? sheinProducts
+    : getProductsByCategory("shein", activeCategory);
 
   return (
     <div className="min-h-screen bg-gradient-hero">
@@ -97,7 +34,7 @@ const Shein = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
+            className="text-center mb-8"
           >
             <motion.div
               initial={{ scale: 0 }}
@@ -116,59 +53,68 @@ const Shein = () => {
             </p>
           </motion.div>
 
-          {/* Filters */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-wrap items-center justify-center gap-3 mb-12"
-          >
-            {categories.map((category) => (
-              <motion.button
-                key={category}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2 rounded-full font-medium text-sm transition-colors ${
-                  activeCategory === category
-                    ? "bg-cream text-secondary"
-                    : "bg-cream/20 text-cream hover:bg-cream/30"
-                }`}
-              >
-                {category}
-              </motion.button>
-            ))}
-          </motion.div>
+          {/* Category Navigation */}
+          <CategoryNav 
+            activeCategory={activeCategory} 
+            onCategoryChange={setActiveCategory}
+            store="shein"
+          />
 
-          {/* Products Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {sheinProducts.map((product, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
+          {/* Show sections view when "all" is selected */}
+          {activeCategory === "all" ? (
+            <>
+              {categories.map((category) => {
+                const products = getProductsByCategory("shein", category);
+                if (products.length === 0) return null;
+                
+                return (
+                  <ProductSection
+                    key={category}
+                    title={categoryLabels[category]}
+                    products={products}
+                    showViewAll={products.length > 4}
+                    onViewAll={() => setActiveCategory(category)}
+                  />
+                );
+              })}
+            </>
+          ) : (
+            /* Show filtered products grid */
+            <>
+              <motion.h2
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="font-display text-2xl md:text-3xl font-bold text-cream mb-6"
               >
-                <ProductCard {...product} />
-              </motion.div>
-            ))}
-          </div>
+                {categoryLabels[activeCategory]}
+              </motion.h2>
+              
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {filteredProducts.map((product, index) => (
+                  <motion.div
+                    key={product.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    <ProductCard product={product} />
+                  </motion.div>
+                ))}
+              </div>
 
-          {/* Load More */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="flex justify-center mt-12"
-          >
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-cream text-secondary font-semibold px-8 py-3 rounded-xl hover:shadow-lg transition-shadow"
-            >
-              Ver Mais Produtos
-            </motion.button>
-          </motion.div>
+              {filteredProducts.length === 0 && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-center py-12"
+                >
+                  <p className="text-cream/70 text-lg">
+                    Nenhum produto encontrado nesta categoria.
+                  </p>
+                </motion.div>
+              )}
+            </>
+          )}
         </div>
       </main>
 
