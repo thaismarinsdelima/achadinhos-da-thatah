@@ -2,43 +2,58 @@ import { motion } from "framer-motion";
 import { Flame, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import ProductCard from "./ProductCard";
+import { Product } from "@/data/products";
 
-const featuredProducts = [
+const featuredProducts: Product[] = [
   {
+    id: "featured-1",
     title: "Fone Bluetooth Premium com Cancelamento de Ruído",
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+    images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"],
     originalPrice: "R$ 299,99",
     discountPrice: "R$ 149,90",
     discount: "-50%",
     link: "#",
-    store: "amazon" as const,
+    store: "amazon",
+    category: "hot",
+    description: "Fone de ouvido Bluetooth com cancelamento de ruído ativo.",
+    region: "brasil",
   },
   {
+    id: "featured-2",
     title: "Vestido Midi Elegante - Tendência Verão",
-    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+    images: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400"],
     originalPrice: "R$ 189,00",
     discountPrice: "R$ 79,90",
     discount: "-58%",
     link: "#",
-    store: "shein" as const,
+    store: "shein",
+    category: "hot",
+    description: "Vestido midi elegante perfeito para o verão.",
   },
   {
+    id: "featured-3",
     title: "Kit Skincare Completo - 5 Produtos",
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400",
+    images: ["https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400"],
     originalPrice: "R$ 249,00",
     discountPrice: "R$ 99,90",
     discount: "-60%",
     link: "#",
-    store: "amazon" as const,
+    store: "amazon",
+    category: "cuidados",
+    description: "Kit completo de skincare com 5 produtos essenciais.",
+    region: "brasil",
   },
   {
+    id: "featured-4",
     title: "Bolsa Crossbody Estilosa - Couro Sintético",
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400",
+    images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400"],
     originalPrice: "R$ 159,00",
     discountPrice: "R$ 59,90",
     discount: "-62%",
     link: "#",
-    store: "shein" as const,
+    store: "shein",
+    category: "moda",
+    description: "Bolsa crossbody em couro sintético de alta qualidade.",
   },
 ];
 
@@ -76,13 +91,13 @@ const FeaturedSection = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {featuredProducts.map((product, index) => (
             <motion.div
-              key={index}
+              key={product.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <ProductCard {...product} />
+              <ProductCard product={product} />
             </motion.div>
           ))}
         </div>
