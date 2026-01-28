@@ -88,7 +88,7 @@ const Footer = () => {
           className="border-t border-cream/20 mt-8 pt-8 text-center"
         >
           <p className="text-cream/60 text-sm flex items-center justify-center gap-1">
-            Feito com <Heart className="w-4 h-4 text-accent fill-accent animate-bounce-gentle" /> por Tha © 2025
+            Feito com <span className="text-cream/60">❤️</span> por Tha
           </p>
         </motion.div>
       </div>
