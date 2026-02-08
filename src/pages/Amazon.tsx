@@ -8,18 +8,18 @@ import RegionSelector from "@/components/RegionSelector";
 import CategoryNav from "@/components/CategoryNav";
 import ProductCard from "@/components/ProductCard";
 import { useState } from "react";
-import { 
-  AmazonRegion, 
-  ProductCategory, 
-  amazonProducts, 
+import {
+  Region,
+  ProductCategory,
+  amazonProducts,
   categoryLabels,
-  getProductsByCategory 
+  getProductsByCategory
 } from "@/data/products";
 
 const categories: ProductCategory[] = ["hot", "moda", "cuidados", "casa", "eletronicos", "pets"];
 
 const Amazon = () => {
-  const [activeRegion, setActiveRegion] = useState<AmazonRegion>("brasil");
+  const [activeRegion, setActiveRegion] = useState<Region>("brasil");
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">("all");
 
   const filteredProducts = activeCategory === "all"
@@ -30,7 +30,7 @@ const Amazon = () => {
     <div className="min-h-screen bg-gradient-hero">
       <MouseGlow />
       <Header />
-      
+
       <main className="pt-28 pb-20">
         <div className="container px-4">
           {/* Hero Section */}
@@ -47,7 +47,7 @@ const Amazon = () => {
               <ShoppingCart className="w-4 h-4" />
               <span className="text-sm font-medium">Amazon</span>
             </motion.div>
-            
+
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-cream mb-4">
               Achados da Amazon
             </h1>
@@ -57,14 +57,14 @@ const Amazon = () => {
           </motion.div>
 
           {/* Region Selector */}
-          <RegionSelector 
-            activeRegion={activeRegion} 
-            onRegionChange={setActiveRegion} 
+          <RegionSelector
+            activeRegion={activeRegion}
+            onRegionChange={setActiveRegion}
           />
 
           {/* Category Navigation */}
-          <CategoryNav 
-            activeCategory={activeCategory} 
+          <CategoryNav
+            activeCategory={activeCategory}
             onCategoryChange={setActiveCategory}
             store="amazon"
           />
@@ -75,7 +75,7 @@ const Amazon = () => {
               {categories.map((category) => {
                 const products = getProductsByCategory("amazon", category, activeRegion);
                 if (products.length === 0) return null;
-                
+
                 return (
                   <ProductSection
                     key={category}
@@ -97,7 +97,7 @@ const Amazon = () => {
               >
                 {categoryLabels[activeCategory]}
               </motion.h2>
-              
+
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filteredProducts.map((product, index) => (
                   <motion.div

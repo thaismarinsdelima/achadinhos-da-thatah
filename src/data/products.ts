@@ -1,5 +1,5 @@
 export type ProductCategory = "hot" | "moda" | "cuidados" | "casa" | "eletronicos" | "pets";
-export type AmazonRegion = "brasil" | "espanha" | "eua";
+export type Region = "brasil" | "espanha" | "eua" | "europa";
 export type Store = "amazon" | "shein";
 
 export interface Product {
@@ -13,7 +13,7 @@ export interface Product {
   store: Store;
   category: ProductCategory;
   description: string;
-  region?: AmazonRegion;
+  region?: Region;
 }
 
 export const categoryLabels: Record<ProductCategory, string> = {
@@ -25,10 +25,11 @@ export const categoryLabels: Record<ProductCategory, string> = {
   pets: "🐾 Pets",
 };
 
-export const regionLabels: Record<AmazonRegion, string> = {
+export const regionLabels: Record<Region, string> = {
   brasil: "🇧🇷 Brasil",
   espanha: "🇪🇸 Espanha",
   eua: "🇺🇸 Estados Unidos",
+  europa: "🇪🇺 Europa",
 };
 
 // Amazon Products
@@ -304,6 +305,7 @@ export const sheinProducts: Product[] = [
     discount: "-58%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "hot",
     description: "Vestido midi com estampa floral delicada. Perfeito para ocasiões especiais ou looks do dia a dia.",
   },
@@ -319,6 +321,7 @@ export const sheinProducts: Product[] = [
     discount: "-52%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "hot",
     description: "Blazer oversized em tecido premium. Ideal para compor looks profissionais ou casuais.",
   },
@@ -335,6 +338,7 @@ export const sheinProducts: Product[] = [
     discount: "-56%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "moda",
     description: "Conjunto feminino com cropped e saia plissada. Tendência da estação!",
   },
@@ -350,6 +354,7 @@ export const sheinProducts: Product[] = [
     discount: "-50%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "moda",
     description: "Calça pantalona de cintura alta. Confortável e super estilosa.",
   },
@@ -365,6 +370,7 @@ export const sheinProducts: Product[] = [
     discount: "-58%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "moda",
     description: "Blusa ombro a ombro com detalhes delicados. Perfeita para o verão!",
   },
@@ -381,6 +387,7 @@ export const sheinProducts: Product[] = [
     discount: "-55%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "cuidados",
     description: "Kit completo de pincéis profissionais para maquiagem. Cerdas ultra macias.",
   },
@@ -396,6 +403,7 @@ export const sheinProducts: Product[] = [
     discount: "-57%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "cuidados",
     description: "Nécessaire com divisórias para organizar seus produtos de beleza em viagens.",
   },
@@ -412,6 +420,7 @@ export const sheinProducts: Product[] = [
     discount: "-46%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "casa",
     description: "Kit com 4 capas de almofada decorativas em tons neutros. Transforme sua sala!",
   },
@@ -427,6 +436,7 @@ export const sheinProducts: Product[] = [
     discount: "-54%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "casa",
     description: "Luminária LED com controle touch e múltiplos níveis de intensidade.",
   },
@@ -443,6 +453,7 @@ export const sheinProducts: Product[] = [
     discount: "-56%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "eletronicos",
     description: "Ring light profissional com tripé ajustável. Ideal para fotos e vídeos.",
   },
@@ -458,6 +469,7 @@ export const sheinProducts: Product[] = [
     discount: "-50%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "eletronicos",
     description: "Fone over-ear Bluetooth com design moderno em várias cores.",
   },
@@ -474,6 +486,7 @@ export const sheinProducts: Product[] = [
     discount: "-56%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "pets",
     description: "Roupinha quentinha para cães pequenos e médios. Vários modelos disponíveis.",
   },
@@ -489,6 +502,7 @@ export const sheinProducts: Product[] = [
     discount: "-49%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "pets",
     description: "Coleira com LED recarregável para passeios noturnos seguros.",
   },
@@ -505,6 +519,7 @@ export const sheinProducts: Product[] = [
     discount: "-64%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "hot",
     description: "Bolsa transversal com alça de corrente dourada. Elegante e versátil.",
   },
@@ -520,6 +535,7 @@ export const sheinProducts: Product[] = [
     discount: "-62%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "hot",
     description: "Kit com 6 pares de brincos argola em tamanhos variados.",
   },
@@ -535,6 +551,7 @@ export const sheinProducts: Product[] = [
     discount: "-60%",
     link: "#",
     store: "shein",
+    region: "brasil",
     category: "hot",
     description: "Sandália rasteira com tiras finas elegantes. Conforto e estilo.",
   },
@@ -544,7 +561,7 @@ export const getAllProducts = (store: Store): Product[] => {
   return store === "amazon" ? amazonProducts : sheinProducts;
 };
 
-export const getProductsByCategory = (store: Store, category: ProductCategory, region?: AmazonRegion): Product[] => {
+export const getProductsByCategory = (store: Store, category: ProductCategory, region?: Region): Product[] => {
   const products = getAllProducts(store);
   return products.filter((p) => {
     const categoryMatch = p.category === category;

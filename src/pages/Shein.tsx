@@ -1,33 +1,36 @@
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { useState } from "react";
+import CategoryNav from "@/components/CategoryNav";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MouseGlow from "@/components/MouseGlow";
 import ProductSection from "@/components/ProductSection";
-import CategoryNav from "@/components/CategoryNav";
-import ProductCard from "@/components/ProductCard";
-import { useState } from "react";
-import { 
-  ProductCategory, 
-  sheinProducts, 
+import RegionSelector from "@/components/RegionSelector";
+import {
+  ProductCategory,
+  sheinProducts,
   categoryLabels,
-  getProductsByCategory 
+  getProductsByCategory,
+  Region
 } from "@/data/products";
+import ProductCard from "@/components/ProductCard";
 
 const categories: ProductCategory[] = ["hot", "moda", "cuidados", "casa", "eletronicos", "pets"];
 
 const Shein = () => {
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">("all");
+  const [activeRegion, setActiveRegion] = useState<Region>("brasil");
 
   const filteredProducts = activeCategory === "all"
-    ? sheinProducts
-    : getProductsByCategory("shein", activeCategory);
+    ? sheinProducts.filter(p => !p.region || p.region === activeRegion)
+    : getProductsByCategory("shein", activeCategory, activeRegion);
 
   return (
     <div className="min-h-screen bg-gradient-hero">
       <MouseGlow />
       <Header />
-      
+
       <main className="pt-28 pb-20">
         <div className="container px-4">
           {/* Hero Section */}
@@ -42,9 +45,9 @@ const Shein = () => {
               className="inline-flex items-center gap-2 bg-pink-dark text-white rounded-full px-4 py-2 mb-4"
             >
               <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">Shein Brasil</span>
+              <span className="text-sm font-medium">Shein {activeRegion === "brasil" ? "Brasil" : "Europa"}</span>
             </motion.div>
-            
+
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-cream mb-4">
               Achados da Shein
             </h1>
@@ -53,9 +56,16 @@ const Shein = () => {
             </p>
           </motion.div>
 
+          {/* Region Selector */}
+          <RegionSelector
+            activeRegion={activeRegion}
+            onRegionChange={setActiveRegion}
+            availableRegions={["brasil", "europa"]}
+          />
+
           {/* Category Navigation */}
-          <CategoryNav 
-            activeCategory={activeCategory} 
+          <CategoryNav
+            activeCategory={activeCategory}
             onCategoryChange={setActiveCategory}
             store="shein"
           />
@@ -64,9 +74,9 @@ const Shein = () => {
           {activeCategory === "all" ? (
             <>
               {categories.map((category) => {
-                const products = getProductsByCategory("shein", category);
+                const products = getProductsByCategory("shein", category, activeRegion);
                 if (products.length === 0) return null;
-                
+
                 return (
                   <ProductSection
                     key={category}
@@ -88,7 +98,7 @@ const Shein = () => {
               >
                 {categoryLabels[activeCategory]}
               </motion.h2>
-              
+
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filteredProducts.map((product, index) => (
                   <motion.div
