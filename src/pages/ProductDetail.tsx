@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ExternalLink, Tag, Star, ChevronLeft, ChevronRight, ShoppingCart, Heart, Share2, Copy, Check, Instagram } from "lucide-react";
+import { ArrowLeft, ExternalLink, Tag, Star, ChevronLeft, ChevronRight, ShoppingCart, Heart, Share2, Copy, Check, Instagram, Loader2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MouseGlow from "@/components/MouseGlow";
-import { getProductById, regionLabels } from "@/data/products";
-import { Button } from "@/components/ui/button";
+import { regionLabels } from "@/data/products";
+import { useProduct } from "@/hooks/useProducts";
 import { toast } from "sonner";
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const product = getProductById(id || "");
+  const { product, loading, error } = useProduct(id || "");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -38,7 +38,15 @@ const ProductDetail = () => {
     window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`, "_blank");
   };
 
-  if (!product) {
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
+      </div>
+    );
+  }
+
+  if (error || !product) {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <div className="text-center">
@@ -92,17 +100,17 @@ const ProductDetail = () => {
               className="relative"
             >
               {/* Main Image */}
-              <div className="relative aspect-square rounded-3xl overflow-hidden glass-card">
+              <div className="relative aspect-square rounded-3xl overflow-hidden bg-white shadow-lg border border-gray-100">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={currentImageIndex}
                     src={product.images[currentImageIndex]}
                     alt={product.title}
-                    initial={{ opacity: 0, scale: 1.1 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.3 }}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-6"
                   />
                 </AnimatePresence>
 
@@ -153,7 +161,7 @@ const ProductDetail = () => {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setCurrentImageIndex(index)}
-                      className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-colors ${currentImageIndex === index
+                      className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-colors bg-white ${currentImageIndex === index
                         ? "border-primary"
                         : "border-transparent opacity-60 hover:opacity-100"
                         }`}
@@ -161,7 +169,7 @@ const ProductDetail = () => {
                       <img
                         src={image}
                         alt={`${product.title} - Imagem ${index + 1}`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain p-1"
                       />
                     </motion.button>
                   ))}
@@ -197,10 +205,13 @@ const ProductDetail = () => {
               <div className="flex items-center gap-2 mb-6">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-primary text-primary" />
+                    <Star
+                      key={i}
+                      className={`w-5 h-5 ${i < (product.rating || 5) ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+                    />
                   ))}
                 </div>
-                <span className="text-cream/70 text-sm">(127 avaliações)</span>
+                <span className="text-white text-sm">({product.reviewCount || 0} avaliações)</span>
               </div>
 
               {/* Price */}
@@ -225,7 +236,7 @@ const ProductDetail = () => {
               {/* Description */}
               <div className="mb-8">
                 <h3 className="text-cream font-semibold mb-2">Descrição</h3>
-                <p className="text-cream/80 leading-relaxed">
+                <p className="text-cream/80 leading-relaxed whitespace-pre-line">
                   {product.description}
                 </p>
               </div>
@@ -250,7 +261,7 @@ const ProductDetail = () => {
 
               {/* Share Section */}
               <div className="mt-8 pt-6 border-t border-cream/20">
-                <h3 className="text-cream font-semibold mb-4 flex items-center gap-2">
+                <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
                   <Share2 className="w-4 h-4" />
                   Compartilhar
                 </h3>
@@ -290,7 +301,7 @@ const ProductDetail = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={handleCopyLink}
-                    className="bg-cream/20 text-cream px-4 py-2 rounded-xl font-medium flex items-center gap-2 hover:bg-cream/30 transition-colors"
+                    className="bg-white text-secondary px-4 py-2 rounded-xl font-medium flex items-center gap-2 hover:bg-gray-100 transition-colors shadow-sm"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     {copied ? "Copiado!" : "Copiar Link"}

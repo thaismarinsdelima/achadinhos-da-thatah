@@ -1,56 +1,61 @@
 import { motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
-import { Product } from "@/data/products";
 import ProductCard from "./ProductCard";
+import { type ProductCategory, type Store, type Region } from "@/data/products";
+import { useProducts } from "@/hooks/useProducts";
 
 interface ProductSectionProps {
   title: string;
-  products: Product[];
-  showViewAll?: boolean;
-  onViewAll?: () => void;
+  store: Store;
+  category: ProductCategory;
+  region?: Region;
 }
 
-const ProductSection = ({ title, products, showViewAll = false, onViewAll }: ProductSectionProps) => {
-  if (products.length === 0) return null;
+const ProductSection = ({ title, store, category, region }: ProductSectionProps) => {
+  const { products, loading, error } = useProducts({ store, category, region });
+
+  // Limiting to 4 products for the section view as per original design intent
+  const displayedProducts = products.slice(0, 4);
+
+  if (loading) {
+    return <div className="py-12 text-center text-cream">Carregando produtos...</div>;
+  }
+
+  if (error) {
+    return <div className="py-12 text-center text-red-400">Erro ao carregar produtos.</div>;
+  }
+
+  if (displayedProducts.length === 0) return null;
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="mb-12"
-    >
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-cream">
-          {title}
-        </h2>
-        {showViewAll && (
-          <motion.button
-            whileHover={{ x: 5 }}
-            onClick={onViewAll}
-            className="flex items-center gap-1 text-cream/80 hover:text-cream transition-colors text-sm font-medium"
-          >
-            Ver todos
-            <ChevronRight className="w-4 h-4" />
-          </motion.button>
-        )}
-      </div>
+    <section className="py-12">
+      <div className="container px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex items-center justify-between mb-8"
+        >
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-cream">
+            {title}
+          </h2>
+          {/* View All Link could go here */}
+        </motion.div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {products.slice(0, 4).map((product, index) => (
-          <motion.div
-            key={product.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-          >
-            <ProductCard product={product} />
-          </motion.div>
-        ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {displayedProducts.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+            >
+              <ProductCard product={product} />
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

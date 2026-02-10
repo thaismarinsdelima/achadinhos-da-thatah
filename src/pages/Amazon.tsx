@@ -11,10 +11,9 @@ import { useState } from "react";
 import {
   Region,
   ProductCategory,
-  amazonProducts,
   categoryLabels,
-  getProductsByCategory
 } from "@/data/products";
+import { useProducts } from "@/hooks/useProducts";
 
 const categories: ProductCategory[] = ["hot", "moda", "cuidados", "casa", "eletronicos", "pets"];
 
@@ -22,9 +21,13 @@ const Amazon = () => {
   const [activeRegion, setActiveRegion] = useState<Region>("brasil");
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">("all");
 
-  const filteredProducts = activeCategory === "all"
-    ? amazonProducts.filter(p => p.region === activeRegion)
-    : getProductsByCategory("amazon", activeCategory, activeRegion);
+  const { products: fetchedProducts, loading: productsLoading } = useProducts({
+    store: "amazon",
+    category: activeCategory === "all" ? undefined : activeCategory,
+    region: activeRegion,
+  });
+
+  const filteredProducts = activeCategory === "all" ? [] : fetchedProducts;
 
   return (
     <div className="min-h-screen bg-gradient-hero">
@@ -72,20 +75,13 @@ const Amazon = () => {
           {/* Show sections view when "all" is selected */}
           {activeCategory === "all" ? (
             <>
-              {categories.map((category) => {
-                const products = getProductsByCategory("amazon", category, activeRegion);
-                if (products.length === 0) return null;
-
-                return (
-                  <ProductSection
-                    key={category}
-                    title={categoryLabels[category]}
-                    products={products}
-                    showViewAll={products.length > 4}
-                    onViewAll={() => setActiveCategory(category)}
-                  />
-                );
-              })}
+              <ProductSection title="🔥 Em Alta na Amazon" store="amazon" category="hot" />
+              <ProductSection title="🏆 Mais Vendidos" store="amazon" category="mais-vendidos" />
+              <ProductSection title="👗 Moda" store="amazon" category="moda" />
+              <ProductSection title="💄 Cuidados Pessoais" store="amazon" category="cuidados" />
+              <ProductSection title="🏠 Casa e Decoração" store="amazon" category="casa" />
+              <ProductSection title="📱 Eletrônicos" store="amazon" category="eletronicos" />
+              <ProductSection title="🐾 Pets" store="amazon" category="pets" />
             </>
           ) : (
             /* Show filtered products grid */

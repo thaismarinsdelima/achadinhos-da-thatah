@@ -9,6 +9,9 @@ import Shein from "./pages/Shein";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import ProductDetail from "./pages/ProductDetail";
+import AchadinhosDoDia from "./pages/AchadinhosDoDia";
+import PresentesCriativos from "./pages/PresentesCriativos";
+import ViraisDaInternet from "./pages/ViraisDaInternet";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +26,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/amazon" element={<Amazon />} />
           <Route path="/shein" element={<Shein />} />
+          <Route path="/achadinhos-do-dia" element={<AchadinhosDoDia />} />
+          <Route path="/presentes-criativos" element={<PresentesCriativos />} />
+          <Route path="/virais-da-internet" element={<ViraisDaInternet />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
           <Route path="/produto/:id" element={<ProductDetail />} />

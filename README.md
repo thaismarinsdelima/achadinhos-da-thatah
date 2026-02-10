@@ -1,73 +1,123 @@
-# Welcome to your Lovable project
+# Achadinhos da Thatah
 
-## Project info
+Plataforma de curadoria de produtos com os melhores achados e descontos da Amazon e Shein, com blog integrado e coleções temáticas.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Funcionalidades
 
-## How can I edit this code?
+- **Achados por Loja** — Produtos da Amazon (Brasil, Europa, EUA) e Shein com filtros por categoria e região
+- **Achadinhos do Dia** — Ofertas por tempo limitado
+- **Presentes Criativos** — Sugestões de presentes para todas as ocasiões
+- **Virais da Internet** — Produtos que estão bombando nas redes sociais
+- **Cantinho da Tha** — Blog com dicas de moda, beleza, casa e economia
+- **Página de Produto** — Detalhamento com galeria de imagens, avaliações e link de compra
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+| Camada | Tecnologias |
+|--------|------------|
+| Frontend | React 18, TypeScript, Vite |
+| UI | Tailwind CSS, shadcn/ui (Radix UI), Framer Motion |
+| CMS | Contentful (Headless CMS) |
+| Data | React Query, Contentful Delivery API |
+| SEO | React Helmet Async |
+| Validação | React Hook Form, Zod |
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Como Rodar
 
-Changes made via Lovable will be committed automatically to this repo.
+### Pré-requisitos
 
-**Use your preferred IDE**
+- Node.js 18+
+- npm ou yarn
+- Conta no [Contentful](https://www.contentful.com/) com os content types configurados
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Instalação
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+```bash
+# Clone o repositório
+git clone https://github.com/seu-usuario/achadinhos-da-tha-finds.git
+cd achadinhos-da-tha-finds
 
-Follow these steps:
+# Instale as dependências
+npm install
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env com suas credenciais do Contentful
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Rode o servidor de desenvolvimento
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Variáveis de Ambiente
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Crie um arquivo `.env` na raiz do projeto com base no `.env.example`:
 
-**Use GitHub Codespaces**
+| Variável | Descrição |
+|----------|-----------|
+| `VITE_CONTENTFUL_SPACE_ID` | ID do seu espaço no Contentful |
+| `VITE_CONTENTFUL_ACCESS_TOKEN` | Token de acesso da Delivery API |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Para scripts de seed/migração, adicione também:
 
-## What technologies are used for this project?
+| Variável | Descrição |
+|----------|-----------|
+| `CONTENTFUL_MANAGEMENT_TOKEN` | Token da Management API (usado apenas em scripts locais) |
 
-This project is built with:
+### Scripts Disponíveis
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+| Comando | Descrição |
+|---------|-----------|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run preview` | Preview do build |
+| `npm run lint` | Verificação de lint |
+| `npm run test` | Executa os testes |
 
-## How can I deploy this project?
+## Estrutura do Projeto
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```
+src/
+├── components/     # Componentes reutilizáveis (Header, Footer, ProductCard, etc.)
+│   └── ui/         # Componentes shadcn/ui
+├── data/           # Tipos, interfaces e dados estáticos de fallback
+├── hooks/          # Custom hooks (useProducts, useBlogPosts)
+├── lib/            # Configurações (Contentful client, utils)
+├── pages/          # Páginas da aplicação
+└── types/          # Definições de tipos do Contentful
+```
 
-## Can I connect a custom domain to my Lovable project?
+## Content Types no Contentful
 
-Yes, you can!
+### Product
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+| Campo | Tipo | Descrição |
+|-------|------|-----------|
+| title | Text | Nome do produto |
+| description | Text | Descrição |
+| price | Number | Preço original |
+| promoPrice | Number | Preço promocional |
+| affiliateLink | Text | Link de afiliado |
+| image | Asset | Imagem principal |
+| images | Array\<Asset\> | Galeria de imagens |
+| categoryTag | Text | Categoria (hot, moda, cuidados, casa, eletronicos, pets) |
+| store | Text | Loja (amazon, shein) |
+| region | Text | Região (brasil, espanha, eua, europa) |
+| rating | Number | Avaliação (1-5) |
+| reviewCount | Number | Quantidade de avaliações |
+| tags | List\<Symbol\> | Tags de coleção (achadinho-do-dia, presente-criativo, viral) |
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### BlogPost
+
+| Campo | Tipo | Descrição |
+|-------|------|-----------|
+| title | Text | Título do post |
+| slug | Text | Identificador URL |
+| content | Rich Text | Conteúdo formatado |
+| image | Asset | Imagem de capa |
+| date | Date | Data de publicação |
+| categoryTag | Text | Categoria do post |
+| readingTime | Text | Tempo de leitura |
+
+## Licença
+
+Este projeto é privado e de uso pessoal.

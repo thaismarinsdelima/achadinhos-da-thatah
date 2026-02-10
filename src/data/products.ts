@@ -1,6 +1,8 @@
-export type ProductCategory = "hot" | "moda" | "cuidados" | "casa" | "eletronicos" | "pets";
+export type ProductCategory = "hot" | "moda" | "cuidados" | "casa" | "eletronicos" | "pets" | "mais-vendidos";
 export type Region = "brasil" | "espanha" | "eua" | "europa";
 export type Store = "amazon" | "shein";
+
+export type ProductTag = "achadinho-do-dia" | "presente-criativo" | "viral";
 
 export interface Product {
   id: string;
@@ -14,10 +16,14 @@ export interface Product {
   category: ProductCategory;
   description: string;
   region?: Region;
+  rating?: number;
+  reviewCount?: number;
+  tags?: ProductTag[];
 }
 
 export const categoryLabels: Record<ProductCategory, string> = {
   hot: "🔥 Em Alta",
+  "mais-vendidos": "🏆 Mais Vendidos",
   moda: "👗 Moda",
   cuidados: "💄 Cuidados Pessoais",
   casa: "🏠 Casa e Decoração",
@@ -153,7 +159,7 @@ export const amazonProducts: Product[] = [
     region: "brasil",
     description: "Cama redonda super macia para cães e gatos. Pelúcia de alta qualidade.",
   },
-  // HOT - Espanha
+  // HOT - Europa
   {
     id: "amz-es-1",
     title: "Apple AirPods Pro 2ª Generación",
@@ -167,7 +173,7 @@ export const amazonProducts: Product[] = [
     link: "#",
     store: "amazon",
     category: "hot",
-    region: "espanha",
+    region: "europa",
     description: "AirPods Pro con cancelación activa de ruido y audio espacial personalizado.",
   },
   {
@@ -183,7 +189,7 @@ export const amazonProducts: Product[] = [
     link: "#",
     store: "amazon",
     category: "hot",
-    region: "espanha",
+    region: "europa",
     description: "Smartwatch con monitorización de salud avanzada y GPS integrado.",
   },
   // MODA - Espanha
@@ -200,7 +206,7 @@ export const amazonProducts: Product[] = [
     link: "#",
     store: "amazon",
     category: "moda",
-    region: "espanha",
+    region: "europa",
     description: "Bolso bandolera de cuero genuino con múltiples compartimentos.",
   },
   // CASA - Espanha
@@ -217,7 +223,7 @@ export const amazonProducts: Product[] = [
     link: "#",
     store: "amazon",
     category: "casa",
-    region: "espanha",
+    region: "europa",
     description: "Robot aspirador con navegación láser y control por app.",
   },
   // HOT - EUA

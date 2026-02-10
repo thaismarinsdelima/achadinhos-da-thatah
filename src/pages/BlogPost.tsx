@@ -5,12 +5,15 @@ import { ArrowLeft, Calendar, Clock, Share2, Copy, Check, BookOpen, Instagram } 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MouseGlow from "@/components/MouseGlow";
-import { getBlogPostById } from "@/data/blogPosts";
 import { toast } from "sonner";
+import { Helmet } from "react-helmet-async";
+import { useBlogPosts } from "@/hooks/useBlogPosts";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
-  const post = getBlogPostById(id || "");
+  // In a real app we'd have a specific hook for single post, but filtering here works for now
+  const { posts, loading, error } = useBlogPosts();
+  const post = posts.find(p => p.id === id);
   const [copied, setCopied] = useState(false);
 
   const shareUrl = window.location.href;
@@ -32,10 +35,18 @@ const BlogPost = () => {
   };
 
   const handleShareTelegram = () => {
-    window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`, "_blank");
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(shareText)}`, "_blank");
   };
 
-  if (!post) {
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+        <p className="text-cream">Carregando...</p>
+      </div>
+    );
+  }
+
+  if (error || !post) {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <div className="text-center">
@@ -50,6 +61,14 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-gradient-hero">
+      <Helmet>
+        <title>{post.title} | Cantinho da Tha</title>
+        <meta name="description" content={post.excerpt} />
+        <meta property="og:title" content={post.title} />
+        <meta property="og:description" content={post.excerpt} />
+        <meta property="og:image" content={post.image} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
       <MouseGlow />
       <Header />
 
@@ -121,7 +140,7 @@ const BlogPost = () => {
             transition={{ delay: 0.2 }}
             className="glass-card rounded-2xl p-6 mb-8"
           >
-            <h3 className="text-cream font-semibold mb-4 flex items-center gap-2">
+            <h3 className="text-pink-dark font-semibold mb-4 flex items-center gap-2">
               <Share2 className="w-4 h-4" />
               Compartilhar este post
             </h3>
@@ -161,7 +180,7 @@ const BlogPost = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleCopyLink}
-                className="bg-cream/20 text-cream px-4 py-2 rounded-xl font-medium flex items-center gap-2 hover:bg-cream/30 transition-colors"
+                className="bg-pink-500 text-white px-4 py-2 rounded-xl font-medium flex items-center gap-2 hover:bg-pink-600 transition-colors shadow-sm"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? "Copiado!" : "Copiar Link"}
@@ -177,8 +196,8 @@ const BlogPost = () => {
             className="glass-card rounded-3xl p-8 md:p-12 prose prose-lg prose-invert max-w-none"
           >
             <div
-              className="text-cream/90 leading-relaxed [&>h1]:font-display [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:text-cream [&>h1]:mb-6 [&>h2]:font-display [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-cream [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:font-semibold [&>h3]:text-xl [&>h3]:text-cream [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4 [&>hr]:border-cream/20 [&>hr]:my-8"
-              dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br />').replace(/^# (.*$)/gim, '<h1>$1</h1>').replace(/^## (.*$)/gim, '<h2>$1</h2>').replace(/^### (.*$)/gim, '<h3>$1</h3>').replace(/---/g, '<hr />') }}
+              className="text-secondary/90 leading-relaxed [&>h1]:font-display [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:text-secondary [&>h1]:mb-6 [&>h2]:font-display [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-secondary [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:font-semibold [&>h3]:text-xl [&>h3]:text-secondary [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4 [&>hr]:border-secondary/20 [&>hr]:my-8 [&>img]:rounded-xl [&>img]:my-8 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4"
+              dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </motion.article>
 

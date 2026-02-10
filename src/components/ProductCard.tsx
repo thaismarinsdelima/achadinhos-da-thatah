@@ -18,13 +18,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
       >
         <div className="glass-card rounded-2xl overflow-hidden hover-lift">
           {/* Image Container */}
-          <div className="relative aspect-square overflow-hidden bg-cream-dark">
+          <div className="relative aspect-square overflow-hidden bg-white">
             <img
               src={images[0]}
               alt={title}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              className="w-full h-full object-contain p-2 group-hover:scale-110 transition-transform duration-500"
             />
-            
+
             {/* Discount Badge */}
             {discount && (
               <motion.div
@@ -36,13 +36,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
                 {discount}
               </motion.div>
             )}
-            
+
             {/* Store Badge */}
-            <div className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold ${
-              store === "amazon" 
-                ? "bg-orange-500 text-white" 
-                : "bg-pink-dark text-white"
-            }`}>
+            <div className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold ${store === "amazon"
+              ? "bg-orange-500 text-white"
+              : "bg-pink-dark text-white"
+              }`}>
               {store === "amazon" ? "Amazon" : "Shein"}
             </div>
 
@@ -70,10 +69,10 @@ const ProductCard = ({ product }: ProductCardProps) => {
             <h3 className="font-medium text-card-foreground line-clamp-2 mb-2 group-hover:text-primary transition-colors">
               {title}
             </h3>
-            
+
             <div className="flex items-center gap-1 mb-2">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3 h-3 fill-primary text-primary" />
+                <Star key={i} className={`w-3 h-3 ${i < (product.rating || 5) ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`} />
               ))}
             </div>
 

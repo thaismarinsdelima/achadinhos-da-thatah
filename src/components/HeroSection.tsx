@@ -60,7 +60,7 @@ const HeroSection = () => {
               Achadinhos
               <br />
               <span className="relative">
-                da Tha
+                da Thatah
                 <motion.div
                   className="absolute -bottom-2 left-0 right-0 h-3 bg-cream/30 -skew-x-6"
                   initial={{ scaleX: 0 }}
@@ -129,7 +129,7 @@ const HeroSection = () => {
                 ease: "easeInOut",
               }}
             />
-            
+
             {/* Main image */}
             <motion.div
               className="relative z-10"
@@ -146,7 +146,7 @@ const HeroSection = () => {
                   alt="Tha - Achadinhos"
                   className="w-72 h-72 md:w-96 md:h-96 object-cover rounded-full border-4 border-cream/30 shadow-2xl"
                 />
-                
+
                 {/* Floating badges */}
                 <motion.div
                   className="absolute -top-4 -right-4 bg-cream text-primary p-3 rounded-full shadow-lg"
@@ -155,7 +155,7 @@ const HeroSection = () => {
                 >
                   <Heart className="w-6 h-6 fill-primary" />
                 </motion.div>
-                
+
                 <motion.div
                   className="absolute -bottom-2 -left-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-full shadow-lg font-semibold text-sm"
                   animate={{ scale: [1, 1.05, 1] }}

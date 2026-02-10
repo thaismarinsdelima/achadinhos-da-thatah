@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Menu, X, ShoppingBag, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles } from "lucide-react";
 
 const navItems = [
   { name: "Início", path: "/" },
   { name: "Amazon", path: "/amazon" },
   { name: "Shein", path: "/shein" },
+  { name: "Achadinhos do Dia", path: "/achadinhos-do-dia" },
+  { name: "Presentes Criativos", path: "/presentes-criativos" },
+  { name: "Virais da Internet", path: "/virais-da-internet" },
   { name: "Cantinho da Tha", path: "/blog" },
 ];
 
@@ -33,7 +36,7 @@ const Header = () => {
                 <Sparkles className="w-6 h-6 text-primary" />
               </motion.div>
               <span className="font-display text-xl font-bold text-card-foreground">
-                Achadinhos da Tha
+                Achadinhos da Thatah
               </span>
             </Link>
 
@@ -46,11 +49,10 @@ const Header = () => {
                   className="relative group"
                 >
                   <span
-                    className={`text-sm font-medium transition-colors ${
-                      location.pathname === item.path
+                    className={`text-sm font-medium transition-colors ${location.pathname === item.path
                         ? "text-primary"
                         : "text-card-foreground hover:text-primary"
-                    }`}
+                      }`}
                   >
                     {item.name}
                   </span>
@@ -97,11 +99,10 @@ const Header = () => {
                   <Link
                     to={item.path}
                     onClick={() => setIsOpen(false)}
-                    className={`block py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
-                      location.pathname === item.path
+                    className={`block py-2 px-4 rounded-lg text-sm font-medium transition-colors ${location.pathname === item.path
                         ? "bg-primary text-primary-foreground"
                         : "text-card-foreground hover:bg-primary/10"
-                    }`}
+                      }`}
                   >
                     {item.name}
                   </Link>

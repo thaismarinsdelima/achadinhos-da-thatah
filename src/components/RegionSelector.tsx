@@ -7,7 +7,7 @@ interface RegionSelectorProps {
   availableRegions?: Region[];
 }
 
-const defaultRegions: Region[] = ["brasil", "espanha", "eua"];
+const defaultRegions: Region[] = ["brasil", "europa", "eua"];
 
 const RegionSelector = ({ activeRegion, onRegionChange, availableRegions }: RegionSelectorProps) => {
   const regionsToDisplay = availableRegions || defaultRegions;

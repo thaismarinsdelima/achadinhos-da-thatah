@@ -16,7 +16,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center gap-2 mb-4">
               <Sparkles className="w-6 h-6 text-cream" />
               <span className="font-display text-xl font-bold text-cream">
-                Achadinhos da Tha
+                Achadinhos da Thatah
               </span>
             </Link>
             <p className="text-cream/80 text-sm">

@@ -9,12 +9,11 @@ import ProductSection from "@/components/ProductSection";
 import RegionSelector from "@/components/RegionSelector";
 import {
   ProductCategory,
-  sheinProducts,
   categoryLabels,
-  getProductsByCategory,
   Region
 } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
+import { useProducts } from "@/hooks/useProducts";
 
 const categories: ProductCategory[] = ["hot", "moda", "cuidados", "casa", "eletronicos", "pets"];
 
@@ -22,9 +21,13 @@ const Shein = () => {
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">("all");
   const [activeRegion, setActiveRegion] = useState<Region>("brasil");
 
-  const filteredProducts = activeCategory === "all"
-    ? sheinProducts.filter(p => !p.region || p.region === activeRegion)
-    : getProductsByCategory("shein", activeCategory, activeRegion);
+  const { products: fetchedProducts, loading: productsLoading } = useProducts({
+    store: "shein",
+    category: activeCategory === "all" ? undefined : activeCategory,
+    region: activeRegion,
+  });
+
+  const filteredProducts = activeCategory === "all" ? [] : fetchedProducts;
 
   return (
     <div className="min-h-screen bg-gradient-hero">
@@ -73,20 +76,12 @@ const Shein = () => {
           {/* Show sections view when "all" is selected */}
           {activeCategory === "all" ? (
             <>
-              {categories.map((category) => {
-                const products = getProductsByCategory("shein", category, activeRegion);
-                if (products.length === 0) return null;
-
-                return (
-                  <ProductSection
-                    key={category}
-                    title={categoryLabels[category]}
-                    products={products}
-                    showViewAll={products.length > 4}
-                    onViewAll={() => setActiveCategory(category)}
-                  />
-                );
-              })}
+              <ProductSection title="🔥 Em Alta na Shein" store="shein" category="hot" />
+              <ProductSection title="👗 Moda" store="shein" category="moda" />
+              <ProductSection title="💄 Cuidados Pessoais" store="shein" category="cuidados" />
+              <ProductSection title="🏠 Casa e Decoração" store="shein" category="casa" />
+              <ProductSection title="📱 Eletrônicos" store="shein" category="eletronicos" />
+              <ProductSection title="🐾 Pets" store="shein" category="pets" />
             </>
           ) : (
             /* Show filtered products grid */
